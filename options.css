@@ -1,0 +1,177 @@
+/* =========================================================================
+   Meri Sakhi — options.css
+   Matches the popup's soft pastel design system.
+   ========================================================================= */
+
+:root {
+  --color-pink-50: #fff5f8;
+  --color-pink-100: #ffe4ee;
+  --color-pink-200: #ffc9dd;
+  --color-pink-400: #ff8fb8;
+  --color-pink-500: #ff6fa5;
+  --color-pink-600: #f0568f;
+
+  --color-lavender-50: #f7f5ff;
+  --color-lavender-100: #ece6ff;
+  --color-lavender-500: #a480ff;
+
+  --color-text-dark: #4a3b4f;
+  --color-text-muted: #8a7a90;
+  --color-white: #ffffff;
+  --color-danger: #e5537a;
+
+  --shadow-card: 0 6px 20px rgba(180, 140, 200, 0.16);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  background: linear-gradient(160deg, var(--color-pink-50) 0%, var(--color-lavender-50) 100%);
+  color: var(--color-text-dark);
+  min-height: 100vh;
+}
+
+.options-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.brand-emoji {
+  font-size: 30px;
+}
+
+.brand h1 {
+  font-size: 24px;
+  margin: 0;
+  color: var(--color-pink-600);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin: 8px 0 28px 0;
+}
+
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+}
+
+.card-title {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: var(--color-danger);
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 6px 0;
+}
+
+input[type="date"],
+input[type="number"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-pink-100);
+  background: var(--color-pink-50);
+  font-size: 14px;
+  color: var(--color-text-dark);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="date"]:focus,
+input[type="number"]:focus {
+  border-color: var(--color-pink-400);
+  box-shadow: 0 0 0 3px rgba(255, 143, 184, 0.2);
+}
+
+.btn-primary {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-pink-400), var(--color-lavender-500));
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 111, 165, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(255, 111, 165, 0.45);
+}
+
+.btn-secondary {
+  margin-top: 14px;
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-danger);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+.save-status {
+  text-align: center;
+  font-size: 13px;
+  min-height: 18px;
+  margin: 12px 0 0 0;
+  color: var(--color-pink-600);
+  font-weight: 600;
+}
+
+.danger-card {
+  border: 1px dashed rgba(229, 83, 122, 0.35);
+}
+
+.danger-text {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.options-footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 30px;
+}

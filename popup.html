@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meri Sakhi</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===================== SETUP VIEW ===================== -->
+    <!-- Shown only the very first time, before the user has entered data -->
+    <section id="setup-view" class="view hidden">
+      <div class="setup-card">
+        <div class="brand">
+          <span class="brand-emoji">🌸</span>
+          <h1>Meri Sakhi</h1>
+        </div>
+        <p class="tagline">Your gentle companion for cycle &amp; wellness</p>
+
+        <form id="setup-form">
+          <label class="field-label" for="setup-last-period">First day of your last period</label>
+          <input type="date" id="setup-last-period" required />
+
+          <label class="field-label" for="setup-cycle-length">Average cycle length (days)</label>
+          <input type="number" id="setup-cycle-length" min="15" max="45" value="28" required />
+
+          <button type="submit" class="btn-primary">Get Started 🌷</button>
+        </form>
+
+        <p class="disclaimer">
+          This information stays private on your device and is used only to
+          estimate your cycle. Meri Sakhi provides educational information,
+          not medical advice.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== DASHBOARD VIEW ===================== -->
+    <section id="dashboard-view" class="view hidden">
+
+      <!-- Header -->
+      <header class="app-header">
+        <div class="brand small">
+          <span class="brand-emoji">🌸</span>
+          <span class="brand-name">Meri Sakhi</span>
+        </div>
+        <button id="open-options-btn" class="icon-btn" title="Settings">⚙️</button>
+      </header>
+
+      <div class="greeting-block">
+        <p id="greeting-text" class="greeting-text">Hello 👋</p>
+        <p id="today-date" class="today-date">Today</p>
+      </div>
+
+      <!-- Cycle overview card -->
+      <div class="card cycle-card">
+        <div class="cycle-ring-wrap">
+          <svg id="cycle-ring" viewBox="0 0 120 120" class="cycle-ring">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle id="ring-progress" class="ring-progress" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="cycle-ring-center">
+            <span id="cycle-day-number" class="cycle-day-number">1</span>
+            <span class="cycle-day-label">Cycle Day</span>
+          </div>
+        </div>
+
+        <div class="cycle-details">
+          <p class="phase-name" id="phase-name">Menstrual Phase</p>
+          <p class="phase-emoji" id="phase-emoji">🩷</p>
+          <p class="days-left" id="days-left">5 days until next period</p>
+        </div>
+      </div>
+
+      <!-- Phase info card -->
+      <div class="card phase-info-card">
+        <h2 class="card-title" id="phase-info-title">Menstrual Phase</h2>
+        <p class="phase-description" id="phase-description"></p>
+
+        <div class="phase-columns">
+          <div class="phase-col">
+            <h3>You may experience</h3>
+            <ul id="phase-experience-list"></ul>
+          </div>
+          <div class="phase-col">
+            <h3>Self-care ideas</h3>
+            <ul id="phase-selfcare-list"></ul>
+          </div>
+        </div>
+
+        <p class="tiny-disclaimer">
+          🌷 Educational information only, not medical advice. Everyone's
+          experience is different.
+        </p>
+      </div>
+
+      <!-- Wellness card -->
+      <div class="card wellness-card">
+        <h2 class="card-title">Today's Wellness Note 💌</h2>
+        <p id="wellness-message" class="wellness-message"></p>
+      </div>
+
+      <!-- Mood tracker -->
+      <div class="card mood-card">
+        <h2 class="card-title">How are you feeling today?</h2>
+        <div class="mood-grid" id="mood-grid">
+          <button class="mood-btn" data-mood="happy" data-emoji="😊" title="Happy">😊</button>
+          <button class="mood-btn" data-mood="calm" data-emoji="😌" title="Calm">😌</button>
+          <button class="mood-btn" data-mood="sad" data-emoji="😔" title="Sad">😔</button>
+          <button class="mood-btn" data-mood="irritated" data-emoji="😡" title="Irritated">😡</button>
+          <button class="mood-btn" data-mood="tired" data-emoji="😴" title="Tired">😴</button>
+          <button class="mood-btn" data-mood="anxious" data-emoji="😰" title="Anxious">😰</button>
+        </div>
+        <p id="mood-today-label" class="mood-today-label"></p>
+      </div>
+
+      <footer class="app-footer">
+        <span>Made with 💗 for you</span>
+      </footer>
+    </section>
+
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
